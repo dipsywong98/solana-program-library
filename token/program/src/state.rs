@@ -227,7 +227,12 @@ impl Pack for Multisig {
             signers: [Pubkey::new_from_array([0u8; 32]); MAX_SIGNERS],
         };
         for (src, dst) in signers_flat.chunks(32).zip(result.signers.iter_mut()) {
-            *dst = Pubkey::new(src);
+            let mut array = [0u8; 32];     // initialize with zeros
+
+            // let pk = Pubkey::new_from_array(key.try_into().map_err(|_| TokenError::InvalidInstruction)?);
+            let len = src.len().min(32);
+            array[..len].copy_from_slice(&src[..len]);
+            *dst = Pubkey::new_from_array(array);
         }
         Ok(result)
     }

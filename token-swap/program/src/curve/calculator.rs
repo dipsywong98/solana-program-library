@@ -168,6 +168,7 @@ pub trait CurveCalculator: Debug + DynPack {
         swap_token_b_amount: u128,
     ) -> Option<PreciseNumber>;
 
+    /// dummy documentation
     fn amp(&self) -> Option<u64> {
         None
     }

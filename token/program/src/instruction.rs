@@ -547,7 +547,7 @@ impl TokenInstruction {
     fn unpack_pubkey(input: &[u8]) -> Result<(Pubkey, &[u8]), ProgramError> {
         if input.len() >= 32 {
             let (key, rest) = input.split_at(32);
-            let pk = Pubkey::new(key);
+            let pk = Pubkey::new_from_array(key.try_into().map_err(|_| TokenError::InvalidInstruction)?);
             Ok((pk, rest))
         } else {
             Err(TokenError::InvalidInstruction.into())
@@ -559,7 +559,7 @@ impl TokenInstruction {
             Option::Some((&0, rest)) => Ok((COption::None, rest)),
             Option::Some((&1, rest)) if rest.len() >= 32 => {
                 let (key, rest) = rest.split_at(32);
-                let pk = Pubkey::new(key);
+                let pk = Pubkey::new_from_array(key.try_into().map_err(|_| TokenError::InvalidInstruction)?);
                 Ok((COption::Some(pk), rest))
             }
             _ => Err(TokenError::InvalidInstruction.into()),
